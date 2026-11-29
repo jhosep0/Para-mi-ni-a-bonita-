@@ -306,7 +306,7 @@ let currentDay=0;
 const todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
 const parts=Object.fromEntries(todayParts.map(p=>[p.type,p.value]));
 const nowYear=Number(parts.year), nowMonth=Number(parts.month), nowDay=Number(parts.day);
-const unlocked=nowYear>YEAR?24:nowYear<YEAR?0:nowMonth<12?0:nowMonth>12?24:Math.min(24,nowDay);
+const unlocked=3;
 function render(){
  calendar.innerHTML='';
  gifts.forEach((gift,i)=>{
