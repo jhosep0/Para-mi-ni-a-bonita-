@@ -45,6 +45,18 @@ footer{text-align:center;padding:0 18px 35px;color:#966779;font-size:13px}
 .action{border:0;border-radius:22px;padding:11px 22px;background:var(--wine);color:white;font:14px Arial,sans-serif;cursor:pointer;margin-top:12px}
 @media(max-width:600px){header{padding-top:34px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.day{min-height:105px;padding:11px 5px}.day .symbol{font-size:25px}.intro{padding:18px}.paper{padding:28px 19px 22px}}
 @media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.editor-panel{display:none;max-width:900px;margin:28px auto;padding:20px;background:#fffdf9;border:1px solid #e7c4cb;border-radius:20px;box-shadow:0 8px 28px #7b243d12}
+.editor-panel h2{color:var(--wine);font-weight:normal}.editor-help{font:13px/1.5 Arial,sans-serif;color:#895267}
+.editor-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.editor-day{background:#fff8f5;border:1px solid #efd5d8;border-radius:14px;padding:13px}
+.editor-day label{display:block;font:12px Arial,sans-serif;color:#895267;margin:9px 0 5px}
+.editor-day input[type=text],.editor-day input[type=url],.editor-day textarea{width:100%;padding:9px;border:1px solid #e2c5ce;border-radius:9px;font:14px Arial,sans-serif;color:var(--ink);background:white}
+.editor-day textarea{min-height:85px;resize:vertical}.editor-day img{max-width:100%;max-height:130px;display:block;margin-top:8px;border-radius:9px}
+.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.editor-actions button{border:0;border-radius:22px;padding:11px 16px;background:var(--wine);color:white;font:13px Arial,sans-serif}
+.editor-actions button.secondary{background:#f1dce2;color:var(--wine)}
+
 </style>
 </head>
 <body>
@@ -64,6 +76,16 @@ footer{text-align:center;padding:0 18px 35px;color:#966779;font-size:13px}
     Espero que cada una te saque una sonrisa. Te amo muchísimo.
   </section>
   <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+  <section class="editor-panel" id="editorPanel">
+    <h2>Editar nuestro calendario ❤️</h2>
+    <p class="editor-help">Cambia títulos y mensajes, añade fotos y enlaces de canciones. Al terminar, descarga el HTML actualizado y reemplaza el index.html de tu repositorio de GitHub. Las fotos quedarán dentro del archivo para que también pueda verlas quien visite la página.</p>
+    <div class="editor-list" id="editorList"></div>
+    <div class="editor-actions">
+      <button type="button" id="downloadUpdated">Descargar página actualizada</button>
+      <button type="button" class="secondary" id="saveDraft">Guardar borrador en este navegador</button>
+    </div>
+    <p class="editor-help" id="editorStatus" aria-live="polite"></p>
+  </section>
 </main>
 <footer>Hecho con mucho amor, solo para ti. ❤️</footer>
 
@@ -73,6 +95,7 @@ footer{text-align:center;padding:0 18px 35px;color:#966779;font-size:13px}
     <div class="daytag" id="modalDay">DÍA 1</div>
     <h2 id="modalTitle">Una sorpresa para ti</h2>
     <p id="modalMessage"></p>
+    <a id="songLink" href="#" target="_blank" rel="noopener" style="display:none;color:#7b243d;font:14px Arial,sans-serif">Escuchar canción 🎵</a>
     <div class="photo-area" id="photoArea" style="display:none">
       <img id="photoPreview" alt="Foto especial de ustedes">
       <div id="photoPlaceholder">Aquí puedes colocar una foto de ustedes 📸</div>
@@ -85,7 +108,7 @@ footer{text-align:center;padding:0 18px 35px;color:#966779;font-size:13px}
 </div>
 <script>
 const YEAR = 2026; // Calendario de diciembre de 2026
-const gifts = [
+let gifts = [
  {icon:"💌",title:"Una cartita para ti",message:"Mi niña bonita, quería empezar este calendario recordándote lo especial que eres para mí. Gracias por llegar a mi vida y hacer mis días más bonitos. Te amo muchísimo. ❤️"},
  {icon:"❤️",title:"Una de mis razones",message:"Una de las razones por las que te amo es tu forma de ser. Tienes algo que hace que incluso un día normal se vuelva especial."},
  {icon:"📸",title:"Un recuerdo nuestro",photo:true,message:"Guarda aquí una foto de un momento que siempre quieras recordar. Cada vez que la veas, acuérdate de lo bonito que es compartir momentos juntos."},
@@ -140,14 +163,18 @@ function showGift(n){
  document.getElementById('modalTitle').textContent=g.title;
  document.getElementById('modalMessage').textContent=g.message;
  const area=document.getElementById('photoArea');
- area.style.display=g.photo?'block':'none';
+ area.style.display=(g.photo||g.image)?'block':'none';
  const preview=document.getElementById('photoPreview'),placeholder=document.getElementById('photoPlaceholder');
- if(g.photo){
+ if(g.photo||g.image){
   const saved=localStorage.getItem('adviento-photo-'+n);
-  preview.src=saved||'';preview.style.display=saved?'block':'none';
-  placeholder.style.display=saved?'none':'block';
+  const imageSource=g.image||saved||'';
+  preview.src=imageSource;preview.style.display=imageSource?'block':'none';
+  placeholder.style.display=imageSource?'none':'block';
   photoInput.value='';
  }
+ const song=document.getElementById('songLink');
+ if(g.song){song.href=g.song;song.style.display='inline-block';}
+ else{song.style.display='none';song.removeAttribute('href');}
  modal.classList.add('show');
 }
 photoInput.addEventListener('change',e=>{
@@ -162,6 +189,46 @@ document.getElementById('close').addEventListener('click',closeModal);
 document.getElementById('done').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function escapeText(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function escapeAttr(s){return escapeText(s).replace(/"/g,'&quot;');}
+const editorMode = new URLSearchParams(location.search).get('editar') === '1';
+if(editorMode){
+ const panel=document.getElementById('editorPanel'); panel.style.display='block';
+ document.getElementById('editorList').innerHTML=gifts.map((g,i)=>`
+  <div class="editor-day">
+   <strong>Día ${i+1}</strong>
+   <label>Título</label><input type="text" data-edit="title" data-day="${i}" value="${escapeAttr(g.title||'')}">
+   <label>Mensaje</label><textarea data-edit="message" data-day="${i}">${escapeText(g.message||'')}</textarea>
+   <label>Foto (opcional)</label><input type="file" accept="image/*" data-photo="${i}">
+   <div data-image-preview="${i}">${g.image?'<img src="'+g.image+'" alt="Foto añadida">':(g.photo?'<span class="editor-help">Este día admite foto.</span>':'<span class="editor-help">Sin foto.</span>')}</div>
+   <label>Enlace de canción (opcional)</label><input type="url" data-edit="song" data-day="${i}" value="${escapeAttr(g.song||'')}" placeholder="https://...">
+  </div>`).join('');
+ document.querySelectorAll('[data-edit]').forEach(el=>el.addEventListener('input',()=>{gifts[Number(el.dataset.day)][el.dataset.edit]=el.value;}));
+ document.querySelectorAll('[data-photo]').forEach(el=>el.addEventListener('change',()=>{
+  const file=el.files&&el.files[0];if(!file)return;
+  if(file.size>1500000){alert('Elige una foto de menos de 1.5 MB para que la página no pese demasiado.');el.value='';return;}
+  const reader=new FileReader();reader.onload=()=>{gifts[Number(el.dataset.photo)].image=reader.result;gifts[Number(el.dataset.photo)].photo=true;document.querySelector('[data-image-preview="'+el.dataset.photo+'"]').innerHTML='<img src="'+reader.result+'" alt="Foto añadida">';};
+  reader.readAsDataURL(file);
+ }));
+ document.getElementById('saveDraft').addEventListener('click',()=>{
+  try{localStorage.setItem('martina-editor-draft',JSON.stringify(gifts));document.getElementById('editorStatus').textContent='Borrador guardado en este navegador.';}
+  catch(e){document.getElementById('editorStatus').textContent='No se pudo guardar. Descarga la página actualizada.';}
+ });
+ document.getElementById('downloadUpdated').addEventListener('click',()=>{
+  if(gifts.some(g=>g.song&&!/^https?:\/\//i.test(g.song))){alert('Revisa los enlaces: deben comenzar con https://');return;}
+  let output=document.documentElement.outerHTML;
+  const start=output.indexOf('let gifts = [');
+  const end=output.indexOf('\n];',start);
+  if(start<0||end<0){alert('No pude preparar el archivo.');return;}
+  output=output.slice(0,start)+'let gifts = '+JSON.stringify(gifts)+';'+output.slice(end+3);
+  output=output.replace("new URLSearchParams(location.search).get('editar') === '1'","false");
+  const blob=new Blob([output],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='index.html';a.click();URL.revokeObjectURL(url);
+  document.getElementById('editorStatus').textContent='¡Listo! Sube este index.html a GitHub para publicar los cambios.';
+ });
+}
+
 render();
 </script>
 </body>
