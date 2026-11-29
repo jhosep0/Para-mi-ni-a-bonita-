@@ -357,7 +357,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 function escapeText(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function escapeAttr(s){return escapeText(s).replace(/"/g,'&quot;');}
-const editorMode = false;
+const editorMode = new URLSearchParams(window.location.search).get('editar') === '1';
 if(editorMode){
  const panel=document.getElementById('editorPanel'); panel.style.display='block';
  document.getElementById('editorList').innerHTML=gifts.map((g,i)=>`
@@ -382,14 +382,19 @@ if(editorMode){
  });
  document.getElementById('downloadUpdated').addEventListener('click',()=>{
   if(gifts.some(g=>g.song&&!/^https?:\/\//i.test(g.song))){alert('Revisa los enlaces: deben comenzar con https://');return;}
-  let output=document.documentElement.outerHTML;
-  const start=output.indexOf('let gifts = [');
-  const end=output.indexOf('\n];',start);
+  const clone=document.documentElement.cloneNode(true);
+  const clonedPanel=clone.querySelector('#editorPanel');
+  if(clonedPanel)clonedPanel.style.display='none';
+  let output='<!DOCTYPE html>\n'+clone.outerHTML;
+  const start=output.indexOf('let gifts = ');
+  const end=output.indexOf(';\nconst calendar',start);
   if(start<0||end<0){alert('No pude preparar el archivo.');return;}
-  output=output.slice(0,start)+'let gifts = '+JSON.stringify(gifts)+';'+output.slice(end+3);
-  output=output.replace("new URLSearchParams(location.search).get('editar') === '1'","false");
-  const blob=new Blob([output],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='index.html';a.click();URL.revokeObjectURL(url);
+  output=output.slice(0,start)+'let gifts = '+JSON.stringify(gifts)+output.slice(end+1);
+  const blob=new Blob([output],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
   document.getElementById('editorStatus').textContent='¡Listo! Sube este index.html a GitHub para publicar los cambios.';
  });
 }
