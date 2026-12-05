@@ -2,17 +2,56 @@
 <html lang="es"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7b243d">
+<meta name="theme-color" content="#a855c7">
 <title>Para mi niña bonita ❤️</title>
 <style>
-:root{--wine:#7b243d;--rose:#d96b83;--pink:#f8dfe5;--cream:#fff9f3;--gold:#d9ad69;--ink:#512638}
+:root{--wine:#76349a;--rose:#da72aa;--pink:#f8dfee;--cream:#fff9fc;--gold:#d9ad69;--ink:#533665}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fff8f2,#f8e1e7 55%,#f2d4dc);background-size:34px 34px,auto}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#f3e8ff,#d8b4fe 55%,#c084fc)}
+/* Aurora y estrellas creadas con HTML y CSS. */
+.romantic-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+.aurora{position:absolute;inset:-15%;filter:blur(45px);opacity:.75}
+.aurora::before,.aurora::after{content:'';position:absolute;border-radius:50%;will-change:transform}
+.aurora::before{inset:5% 15% 25% -10%;background:radial-gradient(ellipse,#e9d5ff 0%,#c084fc88 40%,transparent 70%);animation:auroraDrift 24s ease-in-out infinite alternate}
+.aurora::after{inset:30% -10% -5% 20%;background:radial-gradient(ellipse,#fbcfe8bb 0%,#a78bfa88 42%,transparent 70%);animation:auroraDrift 30s ease-in-out -12s infinite alternate-reverse}
+.sky-star{position:absolute;left:var(--x);top:var(--y);width:var(--size,3px);height:var(--size,3px);background:#fff;border-radius:50%;box-shadow:0 0 7px 2px #fff8;opacity:.25;animation:starTwinkle var(--duration,6s) ease-in-out var(--delay,0s) infinite}
+.sky-star.sparkle::before,.sky-star.sparkle::after{content:'';position:absolute;background:#fff;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.sky-star.sparkle::before{width:1px;height:11px}
+.sky-star.sparkle::after{width:11px;height:1px}
+@keyframes auroraDrift{from{transform:translate3d(-4%,-3%,0) rotate(-8deg) scale(1)}to{transform:translate3d(7%,6%,0) rotate(10deg) scale(1.15)}}
+@keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.85;transform:scale(1.15)}}
+@media(max-width:600px){.aurora{filter:blur(30px)}}
+@media(prefers-reduced-motion:reduce){.aurora::before,.aurora::after,.sky-star{animation:none;will-change:auto}.sky-star{opacity:.4}}
 header{text-align:center;padding:46px 18px 24px;position:relative;overflow:hidden}
-.kicker{font:600 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#a45a6e}
-h1{font-size:clamp(34px,7vw,58px);margin:12px 0;color:var(--wine);font-weight:normal}
+.kicker{font:600 10px/1.6 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#7e469c}
+h1{position:relative;isolation:isolate;width:fit-content;max-width:100%;margin:22px auto 24px;padding:0 18px 18px;color:#7025a1;font-weight:normal;animation:titleArrive 1.2s ease both}
+h1::before{content:'';position:absolute;inset:12% -8% 0;z-index:-1;background:radial-gradient(ellipse,#fff9 0%,#f5d0fe66 38%,transparent 70%);border-radius:50%;pointer-events:none}
+.title-prelude{display:block;font:italic clamp(22px,4vw,30px)/1.4 Georgia,serif;color:#8650a1;letter-spacing:2px}
+.title-main{display:block;font:italic bold clamp(38px,10vw,86px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-2px;padding:3px 8px 12px;color:#7e22ce;background:linear-gradient(110deg,#581c87 5%,#9333ea 28%,#bc63d6 43%,#f3d4ff 50%,#a855c7 57%,#7e22ce 75%,#581c87 95%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #fff8);animation:titleShimmer 9s ease-in-out infinite}
+.title-flourish{display:flex;align-items:center;justify-content:center;gap:13px;color:#a855c7;font-size:24px;line-height:1}
+.title-flourish::before,.title-flourish::after{content:'';width:clamp(45px,12vw,95px);height:1px;background:linear-gradient(90deg,transparent,#a855c7)}
+.title-flourish::after{transform:scaleX(-1)}
+.title-flourish span{display:inline-block;animation:titleHeart 3s ease-in-out infinite}
+.title-spark{position:absolute;font:22px/1 Georgia,serif;color:#9333ea;animation:titleSparkle 4s ease-in-out infinite;pointer-events:none}
+.title-spark.one{left:0;top:20%;animation-delay:-1s}
+.title-spark.two{right:0;top:12%;font-size:16px;animation-delay:-3s}
+.title-spark.three{right:6%;bottom:22%;font-size:12px;animation-delay:-2s}
+@keyframes titleArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes titleShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes titleHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@keyframes titleSparkle{0%,100%{opacity:.25;transform:scale(.75) rotate(-12deg)}50%{opacity:1;transform:scale(1.12) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){h1,.title-main,.title-flourish span,.title-spark{animation:none}}
 .subtitle{font-size:17px;max-width:560px;margin:0 auto;line-height:1.6}
 .heart{color:#c94e70}
+/* Corazón dibujado y animado con código. */
+.corner-heart{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:76px;height:76px;display:grid;place-items:center;pointer-events:none;z-index:2}
+.corner-heart::before{content:'';position:absolute;inset:9px;border:2px solid #d946a6;border-radius:50%;animation:heartRipple 2s ease-out infinite}
+.corner-heart svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 9px #701a7540);transform-origin:center;animation:heartBeat 2s ease-in-out infinite}
+@keyframes heartBeat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.15)}24%{transform:scale(1)}32%{transform:scale(1.09)}}
+@keyframes heartRipple{0%{transform:scale(.65);opacity:.65}70%,100%{transform:scale(1.35);opacity:0}}
+@media(max-width:600px){.corner-heart{width:54px;height:54px;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.corner-heart svg{animation:none}.corner-heart::before{display:none}}
 .progress-wrap{max-width:420px;margin:24px auto 0;padding:0 16px}
 .progress-label{display:flex;justify-content:space-between;font:12px Arial,sans-serif;color:#895267;margin-bottom:7px}
 .progress{height:8px;border-radius:20px;background:#ead0d6;overflow:hidden}
@@ -90,13 +129,96 @@ footer{text-align:center;padding:0 18px 35px;color:#966779;font-size:13px}
 .paper[data-day="4"] #giftContent.reveal{animation:giftReveal .55s ease both,dayFourColor 2.5s ease-out both}
 @keyframes dayFourColor{from{filter:grayscale(1)}to{filter:grayscale(0)}}
 @media(prefers-reduced-motion:reduce){.paper[data-day="4"] #giftContent.reveal{animation:none}}
+
+/* Bienvenida: una pequeña carta entre nubes rosas y lilas. */
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+header{padding:62px 20px 30px}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 17px;border:1px solid #ffffffc9;border-radius:30px;background:#fff8;box-shadow:0 5px 22px #a855c710;animation:welcomeIn .9s ease both}
+.kicker span{color:#be4b90;font-size:14px}
+h1{margin-top:24px;margin-bottom:16px}
+.title-main{background-image:linear-gradient(110deg,#622092 5%,#9b3fcb 28%,#d35b9c 43%,#fbe2fa 50%,#cc6bb3 57%,#9234be 75%,#622092 95%)}
+.subtitle{font-size:clamp(16px,2.5vw,20px);line-height:1.7;color:#684578;animation:welcomeIn 1s .2s ease both}
+.subtitle strong{color:#aa3e88;font-weight:normal;font-style:italic}
+.love-tags{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px auto 24px;animation:welcomeIn 1s .35s ease both}
+.love-tags span{padding:7px 12px;background:#fff6;border:1px solid #fff9;border-radius:20px;font:11px/1.4 Arial,sans-serif;color:#7a488b}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;padding:13px 23px;border-radius:28px;background:linear-gradient(115deg,#8b3cbd,#bd4d9e);box-shadow:0 7px 22px #9234be30;color:#fff;text-decoration:none;font:13px/1.5 Arial,sans-serif;transition:transform .2s,box-shadow .2s;animation:welcomeIn 1s .45s ease both}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 10px 26px #9234be45}
+.hero-cta:focus-visible,.day:focus-visible{outline:3px solid #8b3cbd;outline-offset:4px}
+.hero-ornament{position:absolute;pointer-events:none;color:#bc5fa4;opacity:.7;animation:loveFloat 7s ease-in-out infinite}
+.hero-ornament.envelope{left:max(6%,calc(50% - 430px));top:150px;width:82px;transform:rotate(-14deg)}
+.hero-ornament.small-heart{right:max(8%,calc(50% - 410px));top:170px;font-size:54px;animation-delay:-3s}
+.hero-ornament.tiny-heart{left:17%;top:330px;font-size:23px;animation-delay:-5s}
+.progress-wrap{max-width:380px;padding:16px 20px;margin-top:28px;border:1px solid #ffffffb0;border-radius:18px;background:#fff6;animation:welcomeIn 1s .55s ease both}
+.progress-label{color:#734887;font-size:11px;margin-bottom:10px}
+#progressText{color:#973e9e;font-weight:bold}
+.progress{height:7px;background:#dac4e7}
+.progress>span{position:relative;background:linear-gradient(90deg,#a855c7,#e38bb6);overflow:hidden}
+.progress>span::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent);animation:progressGleam 4s ease-in-out infinite}
+.intro{position:relative;max-width:640px;padding:30px 34px 26px;margin-bottom:40px;background:linear-gradient(135deg,#ffffffd9,#fff2f9d9);border:1px solid #fff;border-radius:26px;box-shadow:0 16px 45px #884ba914;animation:welcomeIn 1.1s .65s ease both}
+.intro::before{content:'';position:absolute;inset:8px;border:1px dashed #d7b5df;border-radius:19px;pointer-events:none}
+.intro-seal{display:grid;place-items:center;width:44px;height:44px;margin:-49px auto 13px;background:linear-gradient(135deg,#b788d9,#df95bf);border:3px solid #fff5fc;border-radius:50%;box-shadow:0 4px 12px #9b3fcb26;color:#fff;font-size:23px}
+.intro h2{margin:0 0 12px;font:italic normal clamp(24px,4vw,30px)/1.3 Georgia,serif;color:#8b3f9f}
+.intro p{margin:8px 0;font-size:16px;line-height:1.8}
+.intro .signature{margin-top:15px;font-style:italic;color:#b3458a;font-size:18px}
+.calendar-heading{text-align:center;margin-bottom:21px;animation:welcomeIn 1.1s .8s ease both}
+.calendar-heading .eyebrow{margin:0 0 7px;font:10px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#884b9b}
+.calendar-heading h2{margin:0;font:normal clamp(25px,4vw,33px)/1.3 Georgia,serif;color:#743597}
+.calendar-heading>p:last-child{margin:10px 0 0;font:13px/1.6 Arial,sans-serif;color:#745380}
+.grid{animation:welcomeIn 1.1s .9s ease both}
+.day{border-color:#e5c7ea;background:linear-gradient(145deg,#fffaff,#fce4f0);box-shadow:0 5px 18px #884ba914}
+.day:disabled{background:linear-gradient(145deg,#f0e4f5,#e5d1ec);color:#806b8a;opacity:.9}
+.day.special{background:linear-gradient(145deg,#9a4bba,#b24a8e);border-color:#b578c6}
+.day.special:disabled{background:linear-gradient(145deg,#caa6d9,#be99be);color:#fff}
+footer{color:#7d528d}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes loveFloat{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -13px;rotate:5deg}}
+@keyframes progressGleam{0%,20%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+@media(max-width:700px){.hero-ornament{display:none}header{padding:35px 18px 30px}.kicker{font-size:9px;letter-spacing:2px}.intro{padding:28px 23px 22px}.intro p{font-size:15px}.love-tags{gap:6px}.love-tags span{font-size:10px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kicker,.subtitle,.love-tags,.hero-cta,.hero-ornament,.progress-wrap,.progress>span::after,.intro,.calendar-heading,.grid{animation:none}.hero-cta{transition:none}}
 </style>
 </head>
 <body>
+<div class="romantic-sky" aria-hidden="true">
+  <div class="aurora"></div>
+  <span class="sky-star sparkle" style="--x:7%;--y:12%;--duration:7s;--delay:-2s"></span>
+  <span class="sky-star" style="--x:22%;--y:7%;--duration:5s;--delay:-4s;--size:2px"></span>
+  <span class="sky-star" style="--x:46%;--y:5%;--duration:8s;--delay:-1s"></span>
+  <span class="sky-star sparkle" style="--x:78%;--y:14%;--duration:6s;--delay:-3s"></span>
+  <span class="sky-star" style="--x:94%;--y:8%;--duration:9s;--delay:-6s;--size:2px"></span>
+  <span class="sky-star" style="--x:12%;--y:32%;--duration:6s;--delay:-5s"></span>
+  <span class="sky-star" style="--x:63%;--y:24%;--duration:7s;--delay:-3s;--size:2px"></span>
+  <span class="sky-star sparkle" style="--x:90%;--y:38%;--duration:8s;--delay:-7s"></span>
+  <span class="sky-star" style="--x:4%;--y:56%;--duration:5s;--delay:-1s;--size:2px"></span>
+  <span class="sky-star" style="--x:34%;--y:47%;--duration:9s;--delay:-4s"></span>
+  <span class="sky-star" style="--x:73%;--y:58%;--duration:6s;--delay:-2s;--size:2px"></span>
+  <span class="sky-star sparkle" style="--x:18%;--y:73%;--duration:8s;--delay:-6s"></span>
+  <span class="sky-star" style="--x:96%;--y:70%;--duration:7s;--delay:-4s"></span>
+  <span class="sky-star" style="--x:48%;--y:82%;--duration:6s;--delay:-5s;--size:2px"></span>
+  <span class="sky-star sparkle" style="--x:80%;--y:89%;--duration:9s;--delay:-2s"></span>
+  <span class="sky-star" style="--x:7%;--y:94%;--duration:7s;--delay:-3s;--size:2px"></span>
+</div>
+<div class="corner-heart" aria-hidden="true">
+  <svg viewBox="0 0 100 100" focusable="false">
+    <defs><linearGradient id="cornerHeartFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="50%" stop-color="#db2777"/><stop offset="100%" stop-color="#9333ea"/></linearGradient></defs>
+    <path d="M50 85C40 76 12 57 12 34C12 13 39 8 50 27C61 8 88 13 88 34C88 57 60 76 50 85Z" fill="url(#cornerHeartFill)" stroke="#fff0f8" stroke-width="2"/>
+    <path d="M24 34C24 26 31 23 37 27" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</div>
 <header>
-  <div class="kicker">Una sorpresa para cada día</div>
-  <h1>Para mi niña bonita <span class="heart">♥</span></h1>
+  <div class="hero-ornament envelope" aria-hidden="true"><svg viewBox="0 0 100 80" focusable="false"><rect x="5" y="12" width="90" height="62" rx="9" fill="#fff5fc" stroke="#ce91cb" stroke-width="2"/><path d="M7 16L50 49 93 16M7 70L35 43M93 70L65 43" fill="none" stroke="#ce91cb" stroke-width="2"/><path d="M50 60C28 46 38 35 50 44C62 35 72 46 50 60Z" fill="#cc77af"/></svg></div>
+  <span class="hero-ornament small-heart" aria-hidden="true">♡</span>
+  <span class="hero-ornament tiny-heart" aria-hidden="true">♡</span>
+  <div class="kicker"><span aria-hidden="true">✧</span> Una sorpresa para cada día <span aria-hidden="true">✧</span></div>
+  <h1>
+    <span class="title-prelude">Para mi</span>
+    <span class="title-main">niña bonita</span>
+    <span class="title-flourish" aria-hidden="true"><span>♥</span></span>
+    <span class="title-spark one" aria-hidden="true">✧</span>
+    <span class="title-spark two" aria-hidden="true">✦</span>
+    <span class="title-spark three" aria-hidden="true">✧</span>
+  </h1>
   <p class="subtitle">24 días, 24 detallitos y un montón de amor para ti.</p>
+  <a class="hero-cta" href="#calendar">Descubre tus sorpresitas <span aria-hidden="true">↓</span></a>
   <div class="progress-wrap">
     <div class="progress-label"><span>Nuestros días desbloqueados</span><span id="progressText">2 / 24</span></div>
     <div class="progress"><span id="progressBar" style="width: 8.33333%;"></span></div>
@@ -104,9 +226,10 @@ footer{text-align:center;padding:0 18px 35px;color:#966779;font-size:13px}
 </header>
 <main>
   <section class="intro">
-    Hice esto especialmente para ti, mi niña bonita. ❤️<br>
-    Cada día encontrarás una sorpresita que preparé con mucho amor.
-    Espero que cada una te saque una sonrisa. Te amo muchísimo.
+    <span class="intro-seal" aria-hidden="true">♡</span>
+    <p>Hice esto especialmente para ti, mi niña bonita. ❤️</p>
+    <p>Cada día encontrarás una sorpresita que preparé con mucho amor.</p>
+    <p class="signature">Espero que cada una te saque una sonrisa. Te amo muchísimo.</p>
   </section>
   <section class="grid" id="calendar" aria-label="Calendario de Adviento"><button class="day"><span class="num">DÍA 01</span><span class="symbol">💌</span><span class="state">Abrir sorpresa</span></button><button class="day"><span class="num">DÍA 02</span><span class="symbol">❤️</span><span class="state">Abrir sorpresa</span></button><button class="day" disabled=""><span class="num">DÍA 03</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 04</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 05</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 06</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 07</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 08</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 09</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 10</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 11</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 12</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 13</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 14</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 15</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 16</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 17</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 18</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 19</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 20</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 21</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 22</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day" disabled=""><span class="num">DÍA 23</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button><button class="day special" disabled=""><span class="num">DÍA 24</span><span class="symbol">🔒</span><span class="state">Próximamente</span></button></section>
   
